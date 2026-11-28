@@ -1,0 +1,75 @@
+# Erstellt im öffentlichen Repo fahrlaender-partner/mcp-plugins bei jedem Push auf main den Release v<version>,
+# sobald die Version in allen plugin.json erhöht wurde: ZIPs (pack.ps1) und PDFs (make-pdf.ps1) bauen,
+# Tag und Release anlegen, Dateien anhängen. Existiert der Tag bereits, endet der Lauf ohne Build.
+# Die Pushes dorthin kommen aus dem privaten Repo mcp-plugins-source (publish.yml).
+# Im öffentlichen Repo holt ein manueller Start (workflow_dispatch) einen fehlenden Release nach.
+# Im privaten Repo entsteht nie ein Release. Manuell gestartet liegen die Dateien dort als Workflow-Artefakt
+# "dist" zum Prüfen, so lassen sich Änderungen vor der Freigabe testen.
+# Windows-Runner, weil die Scripts PowerShell sind und Chrome dort vorinstalliert ist.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version ermitteln
+        id: version
+        shell: pwsh
+        run: |
+          $manifests = "plugins/fpre-tools/plugin.json", "plugins/fpre-tools/.claude-plugin/plugin.json", "plugins/fpre-artefakte/.claude-plugin/plugin.json"
+          $versions = foreach ($manifest in $manifests) {
+            (Get-Content $manifest -Raw -Encoding UTF8 | ConvertFrom-Json).version
+          }
+          if (@($versions | Select-Object -Unique).Count -ne 1) { throw "Die plugin.json haben verschiedene Versionen ($($versions -join ', ')). Alle auf dieselbe Nummer setzen: $($manifests -join ', ')" }
+          $tag = "v$($versions[0])"
+          $tagExists = [bool](git ls-remote --tags origin "refs/tags/$tag")
+          $isPublicRepo = $env:GITHUB_REPOSITORY -eq "fahrlaender-partner/mcp-plugins"
+          $release = $isPublicRepo -and -not $tagExists
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "release=$($release.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $tag, Tag vorhanden: $tagExists, Release erstellen: $release"
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+        if: steps.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+
+      - name: PDFs bauen
+        if: steps.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: .\scripts\make-pdf.ps1
+
+      - name: ZIPs bauen
+        if: steps.version.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: .\scripts\pack.ps1
+
+      - name: Release erstellen
+        if: steps.version.outputs.release == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          $assets = (Get-ChildItem dist -Include *.zip, *.pdf -Recurse).FullName
+          gh release create $env:TAG @assets --target $env:GITHUB_SHA --title $env:TAG.TrimStart("v") --generate-notes
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: dist
+          path: dist/

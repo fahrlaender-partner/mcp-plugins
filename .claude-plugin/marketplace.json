@@ -1,0 +1,25 @@
+{
+  "name": "fpre-plugins",
+  "description": "Plugins von Fahrländer Partner AG für die FPRE Tools (Immobilienbewertung und Standortanalyse).",
+  "owner": {
+    "name": "Fahrländer Partner AG",
+    "email": "support@fpre.ch",
+    "url": "https://www.fpre.ch"
+  },
+  "plugins": [
+    {
+      "name": "fpre-tools",
+      "source": "./plugins/fpre-tools",
+      "description": "FPRE Immobilienbewertung: hedonische Marktwerte, DCF und Lageratings.",
+      "category": "real-estate",
+      "tags": ["immobilien", "bewertung", "standortanalyse", "schweiz"]
+    },
+    {
+      "name": "fpre-artefakte",
+      "source": "./plugins/fpre-artefakte",
+      "description": "Interaktive FPRE-Oberflächen als Claude-Artefakte: Erstellungskostenservice, Preisspektren, Diskontierungsmodell.",
+      "category": "real-estate",
+      "tags": ["immobilien", "baukosten", "preisspektren", "diskontierung", "schweiz"]
+    }
+  ]
+}

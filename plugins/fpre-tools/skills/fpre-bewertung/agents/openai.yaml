@@ -1,0 +1,10 @@
+interface:
+  display_name: FPRE Bewertung
+  short_description: Geführte Immobilienbewertung mit FPRE Tools
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - CHAT
+  - CODEX
+  allow_implicit_invocation: true

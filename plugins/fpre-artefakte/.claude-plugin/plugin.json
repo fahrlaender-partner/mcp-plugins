@@ -1,0 +1,23 @@
+{
+  "name": "fpre-artefakte",
+  "displayName": "FPRE Tools Artefakte",
+  "version": "1.0.5",
+  "description": "Interaktive FPRE-Oberflächen als Claude-Artefakte: Erstellungskostenservice, Preisspektren und Diskontierungsmodell, mit Anbindung an den FPRE MCP-Server. Nur für Claude.",
+  "author": {
+    "name": "Fahrländer Partner AG",
+    "email": "support@fpre.ch",
+    "url": "https://www.fpre.ch"
+  },
+  "homepage": "https://www.fpre.ch",
+  "repository": "https://github.com/fahrlaender-partner/mcp-plugins",
+  "license": "LicenseRef-FPRE-Proprietary",
+  "keywords": [
+    "immobilien",
+    "baukosten",
+    "preisspektren",
+    "diskontierung",
+    "artefakt",
+    "schweiz",
+    "fpre"
+  ]
+}

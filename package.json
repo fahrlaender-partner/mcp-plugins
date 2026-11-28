@@ -1,0 +1,11 @@
+{
+  "name": "mcp-plugins-docs",
+  "private": true,
+  "description": "Baut die Kundenanleitungen aus docs/ als PDF, siehe scripts/make-pdf.ps1",
+  "scripts": {
+    "pdf": "powershell -ExecutionPolicy Bypass -File scripts/make-pdf.ps1"
+  },
+  "devDependencies": {
+    "marked": "18.3.0"
+  }
+}

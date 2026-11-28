@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Farben, Schriften, Radien und Abstände aus dem IMBAS-Design-System (tokens.json). */
+  :root {
+    --text: #1e2a3b;
+    --text-secondary: #475669;
+    --text-muted: #64758b;
+    --text-subtle: #94a4b8;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --surface-muted: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #ccd5e1;
+    --primary: #2e72e0;
+    --primary-soft: #ddebfe;
+    --radius-md: 6px;
+    --radius-xl: 12px;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "Inconsolata", ui-monospace, monospace;
+  }
+  @page { size: A4; margin: 20mm 20mm 22mm 20mm; }
+  html { font-family: var(--font-sans); color: var(--text); background: var(--surface); }
+  body { margin: 0; font-size: 10.5pt; line-height: 1.5; }
+
+  .cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+  .cover-title { font-size: 28pt; font-weight: 600; line-height: 1.25; letter-spacing: -0.5px; margin: 60mm 0 0 0; }
+  .cover-date { font-size: 12pt; color: var(--text-muted); margin-top: 6mm; }
+  .cover-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--border); padding-top: 6mm; }
+  .cover-logo { width: 20mm; }
+  .cover-address { display: flex; gap: 14mm; font-size: 9pt; line-height: 1.45; color: var(--text-secondary); }
+  .cover-address strong { color: var(--text); font-weight: 600; }
+
+  h1 { font-size: 20pt; font-weight: 600; line-height: 1.25; letter-spacing: -0.3px; margin: 0 0 6mm 0; }
+  h2 { font-size: 15pt; font-weight: 600; line-height: 1.3; margin: 10mm 0 3mm 0; padding-bottom: 1.5mm; border-bottom: 1px solid var(--border); break-after: avoid; }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 11.5pt; font-weight: 600; margin: 6mm 0 2mm 0; break-after: avoid; }
+  h4 { font-size: 10.5pt; font-weight: 600; margin: 4mm 0 1.5mm 0; break-after: avoid; }
+  p { margin: 0 0 3mm 0; }
+  a { color: var(--primary); text-decoration: none; word-break: break-all; }
+  strong { font-weight: 600; }
+  ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  li > ul, li > ol { margin-top: 1mm; }
+
+  code { font-family: var(--font-mono); font-size: 9.5pt; color: var(--text-secondary); background: var(--surface-muted); padding: 0.3mm 1.2mm; border-radius: var(--radius-md); word-break: break-all; }
+  pre { font-family: var(--font-mono); font-size: 9.5pt; line-height: 1.45; background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 3mm 4mm; margin: 0 0 3mm 0; white-space: pre-wrap; break-inside: avoid; }
+  pre code { background: none; padding: 0; color: var(--text); }
+
+  table { border-collapse: collapse; width: 100%; margin: 0 0 4mm 0; font-size: 9.5pt; break-inside: auto; }
+  th, td { text-align: left; vertical-align: top; padding: 2mm 2.5mm; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-subtle); font-weight: 600; color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); }
+  tr { break-inside: avoid; }
+
+  blockquote { margin: 0 0 3mm 0; padding: 2.5mm 4mm; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-secondary); }
+  blockquote p:last-child { margin-bottom: 0; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 6mm 0; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div>
+    <div class="cover-title">{{title}}</div>
+    <div class="cover-date">{{date}}</div>
+  </div>
+  <div class="cover-footer">
+    <img class="cover-logo" src="{{logo}}" alt="FPRE">
+    <div class="cover-address">
+      <div><strong>Fahrländer Partner AG</strong><br>Seebahnstrasse 89<br>8003 Zürich<br>+41 44 466 70 00<br>info@fpre.ch</div>
+      <div><strong>Raumentwicklung AG</strong><br>Münzrain 10<br>3005 Bern<br>+41 31 348 70 00<br>bern@fpre.ch</div>
+    </div>
+  </div>
+</section>
+<main>
+{{body}}
+</main>
+</body>
+</html>
