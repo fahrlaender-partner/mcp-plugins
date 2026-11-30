@@ -6,7 +6,7 @@ Die Nutzung der FPRE Tools in Claude und ChatGPT besteht aus zwei Teilen:
 
 1. **FPRE MCP-Server** `https://mcp.fpre.ch`: liefert die Bewertungs- und Lagetools. Die Verbindung braucht die von FPRE zugestellte Client ID und das Client Secret. Einrichtung in der separaten Anleitung "FPRE MCP-Server in Claude und ChatGPT einrichten".
 2. **Plugin "FPRE Tools Skills"**: enthält die Skills `fpre-bewertung`, `fpre-standortanalyse` und `fpre-diskontierungssatz`, die Claude und ChatGPT durch Bewertungen, Standortanalysen und die Herleitung von Diskontierungssätzen führen. Das Plugin enthält keine Zugangsdaten. FPRE stellt es als ZIP-Datei zu (`fpre-tools-skills-<version>-claude.zip` für Claude, `fpre-tools-skills-<version>-chatgpt.zip` für ChatGPT). Organisationen können es alternativ aus dem öffentlichen GitHub-Repo `fahrlaender-partner/mcp-plugins` synchronisieren.
-3. **Plugin "FPRE Tools Artefakte"**, nur Claude, optional: enthält die Skills `fpre-erstellungskostenservice`, `fpre-preisspektren` und `fpre-diskontierungsmodell-artefakt`. Sie öffnen interaktive Oberflächen als Claude-Artefakt, die ihre Werte direkt über den MCP-Server abrufen. ZIP-Datei `fpre-artefakte-skills-<version>-claude.zip`. ChatGPT kennt diesen Mechanismus nicht.
+3. **Plugin "FPRE Tools Artefakte"**, nur Claude, optional: enthält die Skills `fpre-erstellungskostenservice`, `fpre-preisspektren` und `fpre-diskontierungsmodell`. Sie öffnen interaktive Oberflächen als Claude-Artefakt, die ihre Werte direkt über den MCP-Server abrufen. ZIP-Datei `fpre-artefakte-skills-<version>-claude.zip`. ChatGPT kennt diesen Mechanismus nicht.
 
 Die ersten beiden Teile sind nötig. Ohne verbundenen MCP-Server findet das Plugin keine Tools. Diese Anleitung setzt den verbundenen MCP-Server voraus.
 

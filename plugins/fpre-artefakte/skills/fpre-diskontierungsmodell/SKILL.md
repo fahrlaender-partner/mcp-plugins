@@ -1,5 +1,5 @@
 ---
-name: fpre-diskontierungsmodell-artefakt
+name: fpre-diskontierungsmodell
 description: Erstellt das FPRE-Diskontierungsmodell als interaktives Artefakt im IMBAS-Design, mit Eingabemasken für Standort, Nutzungen und Gewichtung, Herleitung des Objektratings über objrat, Ratingmaske und Diskontierungsübersicht mit Zeile Total Ertrag. Verwenden, wenn jemand das Diskontierungsmodell als Tool, Artefakt, Oberfläche oder App möchte, eine neue Kopie davon braucht oder es anpassen will. Nicht verwenden für eine einzelne Diskontierungsberechnung im Chat, dafür gibt es den Skill fpre-diskontierungssatz.
 ---
 

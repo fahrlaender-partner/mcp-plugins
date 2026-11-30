@@ -16,7 +16,7 @@ Ohne Connector erscheinen die Masken, der Abruf der Werte bleibt leer.
 
 - **fpre-erstellungskostenservice**: Eingabemaske für Baukosten nach eBKP-H mit Gebäudeherleitung, Kostenkennwerten aus dem Baukostenservice und Excel-Export.
 - **fpre-preisspektren**: Verteilung von Preisen und Mieten nach Ortschaft, Nutzung und Zimmerzahl als Boxplots, Vergleich bis drei Ortschaften, Export als PDF und Excel.
-- **fpre-diskontierungsmodell-artefakt**: Diskontierungsmodell mit Standort, Nutzungen, Objektrating über `objrat`, Ratingmaske und Diskontierungsübersicht.
+- **fpre-diskontierungsmodell**: Diskontierungsmodell mit Standort, Nutzungen, Objektrating über `objrat`, Ratingmaske und Diskontierungsübersicht.
 
 ## Daten
 
