@@ -4,6 +4,9 @@
 # dessen Skills Claude-Artefakte ausliefern. Es erhält nur das Claude-ZIP.
 # Microsoft 365 Copilot kennt kein Plugin: je Skill ein ZIP mit SKILL.md im Root, hochgeladen im Copilot-Studio-Agenten
 # (Build > Skills > Upload a skill). openai.yaml und SVG sind dort nicht vorgesehen.
+# Danach je Client ein Paket FPRE-<Client>-<version>.zip mit Anleitung (PDF aus make-pdf.ps1) und den ZIPs des Clients,
+# Copilot zusätzlich mit dem Agent-Icon. Ein GitHub-Release kennt keine Ordner, das Paket ersetzt sie.
+# Fehlt das PDF, weil make-pdf.ps1 nicht lief, wird das Paket mit Warnung übersprungen.
 # Compress-Archive wird bewusst nicht verwendet: es schreibt unter Windows PowerShell 5.1 Backslashes in die
 # Eintragsnamen, was beim Entpacken auf Linux-Systemen zu kaputten Pfaden führt.
 
@@ -58,4 +61,40 @@ function New-PluginZips {
     }
 }
 
+function New-ClientPackage {
+    param(
+        [string]$Client,
+        [string]$Version,
+        [string[]]$Files
+    )
+    $missing = @($Files | Where-Object { -not (Test-Path $_) })
+    if ($missing) {
+        Write-Warning "Paket $Client übersprungen, es fehlt: $($missing -join ', ')"
+        return
+    }
+    $zipPath = Join-Path $distDir "FPRE-$Client-$Version.zip"
+    Remove-Item -Force $zipPath -ErrorAction SilentlyContinue
+    $zip = [IO.Compression.ZipFile]::Open($zipPath, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in $Files) {
+            [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file, (Split-Path -Leaf $file), [IO.Compression.CompressionLevel]::Optimal) | Out-Null
+        }
+    }
+    finally {
+        $zip.Dispose()
+    }
+    Write-Host "Paket erstellt: $zipPath"
+}
+
+function Get-ClientZips {
+    param([string]$Version, [string]$Client)
+    @(Get-ChildItem -File $distDir -Filter "*-$Version-$Client.zip" | ForEach-Object FullName)
+}
+
 Get-ChildItem -Directory (Join-Path $repoRoot "plugins") | ForEach-Object { New-PluginZips -Plugin $_ }
+
+$version = (Get-Content (Join-Path $repoRoot "plugins\fpre-tools\.claude-plugin\plugin.json") -Raw -Encoding UTF8 | ConvertFrom-Json).version
+$agentIcon = Join-Path $repoRoot "docs\assets\fpre-agent-icon.png"
+New-ClientPackage -Client "Claude" -Version $version -Files (@(Join-Path $distDir "Anleitung Claude.pdf") + (Get-ClientZips $version "claude"))
+New-ClientPackage -Client "ChatGPT" -Version $version -Files (@(Join-Path $distDir "Anleitung ChatGPT.pdf") + (Get-ClientZips $version "chatgpt"))
+New-ClientPackage -Client "Copilot" -Version $version -Files (@(Join-Path $distDir "Anleitung Copilot.pdf") + (Get-ClientZips $version "copilot") + $agentIcon)

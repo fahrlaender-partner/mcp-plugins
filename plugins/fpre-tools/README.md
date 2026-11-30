@@ -4,7 +4,7 @@ Skills von Fahrländer Partner AG für Immobilienbewertung und Standortanalyse i
 
 ## Voraussetzung
 
-Die Skills arbeiten ausschliesslich mit den Tools des FPRE MCP-Servers `https://mcp.fpre.ch`. Der Server ist nicht Teil dieses Plugins und muss separat als App (ChatGPT), Connector (Claude) oder MCP-Tool eines Copilot-Studio-Agenten (Microsoft 365 Copilot) verbunden werden. Dafür sind eine Client ID und ein Client Secret nötig, die FPRE lizenzierten Kunden zustellt. Anleitungen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-claude-chatgpt.md und https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-skill-copilot.md
+Die Skills arbeiten ausschliesslich mit den Tools des FPRE MCP-Servers `https://mcp.fpre.ch`. Der Server ist nicht Teil dieses Plugins und muss separat als App (ChatGPT), Connector (Claude) oder MCP-Tool eines Copilot-Studio-Agenten (Microsoft 365 Copilot) verbunden werden. Dafür sind eine Client ID und ein Client Secret nötig, die FPRE lizenzierten Kunden zustellt. Anleitungen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-claude.md, https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-chatgpt.md und https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-copilot.md
 
 Ohne verbundenen Server erzeugen die Skills keine Ersatzwerte, sondern verweisen auf die Anleitung.
 

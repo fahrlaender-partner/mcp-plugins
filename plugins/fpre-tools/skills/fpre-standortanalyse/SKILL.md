@@ -65,7 +65,7 @@ Die Gewichtung nur bei echtem Nutzungsmix nennen. Liegt ein Einzelgewicht bei 1.
 
 Sind die FPRE Tools nicht geladen, eine einzige Suche ausführen, die alle vier abdeckt, etwa `makrat maktext mikrat miktext Makrolage Mikrolage` mit Limit 8. Nicht pro Tool einzeln suchen. Eine zweite Suche nur, wenn danach ein benötigtes Tool tatsächlich fehlt.
 
-Voraussetzung ist eine Verbindung zum FPRE MCP-Server `https://mcp.fpre.ch` mit den von FPRE zugestellten Zugangsdaten. Fehlen die Tools auch nach der Suche, ist der Server nicht verbunden. Dann keine Lageaussagen aus Allgemeinwissen erzeugen, sondern den Nutzer auf die Anleitung verweisen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-claude-chatgpt.md (Claude, ChatGPT) beziehungsweise https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-skill-copilot.md (Microsoft 365 Copilot)
+Voraussetzung ist eine Verbindung zum FPRE MCP-Server `https://mcp.fpre.ch` mit den von FPRE zugestellten Zugangsdaten. Fehlen die Tools auch nach der Suche, ist der Server nicht verbunden. Dann keine Lageaussagen aus Allgemeinwissen erzeugen, sondern den Nutzer auf die Anleitung verweisen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-claude.md (Claude), https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-chatgpt.md (ChatGPT) beziehungsweise https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-copilot.md (Microsoft 365 Copilot)
 
 Die vier Tools sind voneinander unabhängig. Sobald Nutzung und Adresse feststehen, alle benötigten Aufrufe in einem einzigen Schritt parallel absetzen und nicht nacheinander. Die Geokodierungsprüfung erfolgt damit nach Erhalt der Resultate und vor der Ausgabe.
 

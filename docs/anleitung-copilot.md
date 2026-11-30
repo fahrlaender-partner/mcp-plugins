@@ -21,6 +21,8 @@ FPRE empfiehlt Weg A. Die Skills sorgen dafür, dass der Agent Pflichtangaben er
 - Für Weg A: Rolle Power Platform Admin oder Global Admin, um Pay-as-you-go einzurichten, und eine Azure-Subscription.
 - Für Weg A: die drei Skill-ZIPs von FPRE, `fpre-tools-skills-bewertung-<version>-copilot.zip`, `fpre-tools-skills-standortanalyse-<version>-copilot.zip` und `fpre-tools-skills-diskontierungssatz-<version>-copilot.zip`.
 
+FPRE stellt die Dateien als Paket `FPRE-Copilot-<version>.zip` zu. Es enthält diese Anleitung, die drei Skill-ZIPs und das Agent-Icon `fpre-agent-icon.png`. Das Paket entpacken, die Skill-ZIPs selbst aber nicht: Copilot Studio erwartet sie beim Hochladen als ZIP.
+
 Der FPRE MCP-Server verwendet OAuth 2.0 mit Client ID und Secret. Es findet kein Benutzer-Login statt, die Verbindung wird beim Anlegen des Tools einmal hergestellt.
 
 ## Weg A: Agent mit Skills
@@ -189,7 +191,7 @@ Dieser Weg entspricht der FPRE-Anleitung vom Juli 2026. Die Oberfläche des Stan
 - **Custom Connector und DLP**: Der von Copilot Studio angelegte Connector ist unter `https://make.powerapps.com` > **Custom connectors** sichtbar und unterliegt den Data-Loss-Prevention-Richtlinien Ihrer Organisation. Blockiert eine DLP-Richtlinie Custom Connectors, schlägt die Verbindung fehl.
 - **Tools werden dynamisch geladen**: Änderungen am FPRE MCP-Server werden beim Verbinden erkannt. Die Toolbeschreibungen stammen vom Server.
 - **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
-- **Kein Git-Sync**: Anders als Claude und ChatGPT bezieht Copilot Skills nur per ZIP-Upload. FPRE informiert per Mail über neue Versionen.
+- **Kein Git-Sync**: Copilot bezieht Skills nur per ZIP-Upload. FPRE informiert per Mail über neue Versionen.
 
 ## Troubleshooting
 
@@ -216,7 +218,7 @@ Dieser Weg entspricht der FPRE-Anleitung vom Juli 2026. Die Oberfläche des Stan
 
 Beim Einreichen in den Org-Katalog fragt Copilot Studio nach Beschreibungen und einem Icon.
 
-Icon: Die Datei `fpre-agent-icon.png` (192×192 Pixel) stellt FPRE zusammen mit den Zugangsdaten zu. Hochladen in Copilot Studio: Agent öffnen > **Overview** > Stift-Symbol bei den Details > **Icon** > **Upload**, danach **Publish**.
+Icon: Die Datei `fpre-agent-icon.png` (192×192 Pixel) liegt im Paket `FPRE-Copilot-<version>.zip`. Hochladen in Copilot Studio: Agent öffnen > **Overview** > Stift-Symbol bei den Details > **Icon** > **Upload**, danach **Publish**.
 
 Short description (max. 80 Zeichen):
 

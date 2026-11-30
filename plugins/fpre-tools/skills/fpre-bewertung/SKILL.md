@@ -32,7 +32,7 @@ Keine Feldlisten, Enums oder Wertebereiche aus den Referenzen ableiten, wenn sie
 
 Sind die FPRE Tools nicht geladen, eine einzige Suche über den vollständigen Toolsatz des Moduls ausführen. Nicht pro Tool einzeln suchen. Eine zweite Suche nur, wenn danach ein benötigtes Tool tatsächlich fehlt.
 
-Voraussetzung ist eine Verbindung zum FPRE MCP-Server `https://mcp.fpre.ch` mit den von FPRE zugestellten Zugangsdaten. Fehlen die Tools auch nach der Suche, ist der Server nicht verbunden. Dann keine Bewertung simulieren und keine Ersatzwerte erzeugen, sondern den Nutzer auf die Anleitung verweisen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-claude-chatgpt.md (Claude, ChatGPT) beziehungsweise https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-skill-copilot.md (Microsoft 365 Copilot)
+Voraussetzung ist eine Verbindung zum FPRE MCP-Server `https://mcp.fpre.ch` mit den von FPRE zugestellten Zugangsdaten. Fehlen die Tools auch nach der Suche, ist der Server nicht verbunden. Dann keine Bewertung simulieren und keine Ersatzwerte erzeugen, sondern den Nutzer auf die Anleitung verweisen: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-claude.md (Claude), https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-chatgpt.md (ChatGPT) beziehungsweise https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-copilot.md (Microsoft 365 Copilot)
 
 | Modul | Benötigter Toolsatz |
 |---|---|

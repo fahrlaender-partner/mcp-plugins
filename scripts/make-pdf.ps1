@@ -15,9 +15,9 @@ New-Item -ItemType Directory -Force $distDir | Out-Null
 
 # Welche Anleitung unter welchem Namen publiziert wird. Interne Anleitungen stehen nicht in der Liste.
 $manuals = @{
-    "anleitung-mcp-claude-chatgpt.md"   = "Anleitung MCP Claude und ChatGPT.pdf"
-    "anleitung-skill-claude-chatgpt.md" = "Anleitung Skills Claude und ChatGPT.pdf"
-    "anleitung-mcp-skill-copilot.md"    = "Anleitung MCP und Skills Copilot.pdf"
+    "anleitung-claude.md"  = "Anleitung Claude.pdf"
+    "anleitung-chatgpt.md" = "Anleitung ChatGPT.pdf"
+    "anleitung-copilot.md" = "Anleitung Copilot.pdf"
 }
 
 function Find-Browser {

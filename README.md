@@ -13,13 +13,13 @@ Die Skills funktionieren nur mit dem FPRE MCP-Server. Dafür braucht es einen Ve
 
 ## Installation
 
-1. FPRE MCP-Server verbinden: [Anleitung für Claude und ChatGPT](docs/anleitung-mcp-claude-chatgpt.md), [Anleitung für Microsoft 365 Copilot](docs/anleitung-mcp-skill-copilot.md).
-2. Plugins installieren: [Anleitung für Claude und ChatGPT](docs/anleitung-skill-claude-chatgpt.md). Für Microsoft 365 Copilot ist es Teil der Copilot-Anleitung.
+Je Client eine Anleitung, sie umfasst den FPRE MCP-Server und die Plugins:
 
-Die Plugins gibt es auf zwei Wegen:
+- [Claude](docs/anleitung-claude.md)
+- [ChatGPT](docs/anleitung-chatgpt.md)
+- [Microsoft 365 Copilot](docs/anleitung-copilot.md)
 
-- **GitHub-Sync** für Claude Team/Enterprise und ChatGPT Business/Enterprise: Repository `fahrlaender-partner/mcp-plugins` als Marketplace hinzufügen.
-- **ZIP-Dateien** für alle Pläne: unter [Releases](https://github.com/fahrlaender-partner/mcp-plugins/releases) bei der aktuellen Version unter Assets. Dort liegen auch die Anleitungen als PDF.
+Unter [Releases](https://github.com/fahrlaender-partner/mcp-plugins/releases) liegt bei der aktuellen Version je Client ein Paket `FPRE-<Client>-<version>.zip` mit der Anleitung als PDF und den ZIP-Dateien zum Hochladen. ChatGPT Business/Enterprise kann das Repository `fahrlaender-partner/mcp-plugins` alternativ als Marketplace importieren.
 
 ## Lizenz
 

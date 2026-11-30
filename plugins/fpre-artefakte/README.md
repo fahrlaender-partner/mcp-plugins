@@ -6,7 +6,7 @@ Interaktive Oberflächen von Fahrländer Partner AG als Claude-Artefakte. Jeder 
 
 Nur Claude (claude.ai, Desktop). Die Artefakte rufen die FPRE Tools aus dem Artefakt heraus über den Claude-Connector auf. ChatGPT und Microsoft 365 Copilot kennen diesen Mechanismus nicht.
 
-Der FPRE MCP-Server `https://mcp.fpre.ch` muss als Connector im Claude-Konto verbunden sein, mit Client ID und Client Secret, die FPRE lizenzierten Kunden zustellt. Anleitung: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-mcp-claude-chatgpt.md
+Der FPRE MCP-Server `https://mcp.fpre.ch` muss als Connector im Claude-Konto verbunden sein, mit Client ID und Client Secret, die FPRE lizenzierten Kunden zustellt. Anleitung: https://github.com/fahrlaender-partner/mcp-plugins/blob/main/docs/anleitung-claude.md
 
 Ohne Connector erscheinen die Masken, der Abruf der Werte bleibt leer.
 

@@ -1,0 +1,105 @@
+# Anleitung: FPRE Tools in Claude
+
+Fahrländer Partner AG, November 2026
+
+Die Nutzung der FPRE Tools in Claude besteht aus drei Teilen:
+
+1. **FPRE MCP-Server** `https://mcp.fpre.ch`: liefert die Bewertungs- und Lagetools von Fahrländer Partner (hedonische Marktwerte, DCF, Makro- und Mikrolage, Landwerte, Baukosten, Preisspektren). Die Verbindung braucht die von FPRE zugestellte Client ID und das Client Secret.
+2. **Plugin "FPRE Tools Skills"**: enthält die Skills `fpre-bewertung`, `fpre-standortanalyse` und `fpre-diskontierungssatz`, die Claude durch Bewertungen, Standortanalysen und die Herleitung von Diskontierungssätzen führen. Datei `fpre-tools-skills-<version>-claude.zip`.
+3. **Plugin "FPRE Tools Artefakte"**, optional: enthält die Skills `fpre-erstellungskostenservice`, `fpre-preisspektren` und `fpre-diskontierungsmodell`. Sie öffnen interaktive Oberflächen als Claude-Artefakt, die ihre Werte direkt über den MCP-Server abrufen. Datei `fpre-artefakte-skills-<version>-claude.zip`.
+
+Die ersten beiden Teile sind nötig. Ohne verbundenen MCP-Server finden die Plugins keine Tools. Die Plugins enthalten keine Zugangsdaten.
+
+FPRE stellt die Dateien als Paket `FPRE-Claude-<version>.zip` zu. Es enthält diese Anleitung und die beiden Plugin-ZIPs. Das Paket entpacken, die Plugin-ZIPs selbst aber nicht: Claude erwartet sie beim Hochladen als ZIP.
+
+## Voraussetzungen
+
+- Client ID und Client Secret, die FPRE Ihnen zugestellt hat. Die Zugangsdaten gelten für Ihre Organisation und sind vertraulich.
+- Plan Pro, Max, Team oder Enterprise. Im Free-Plan sind Plugins nicht verfügbar.
+- Für die Einrichtung für eine ganze Organisation: Owner-Rolle.
+
+Es findet kein Login-Dialog statt. Der FPRE MCP-Server prüft Client ID und Secret direkt und stellt die Verbindung her.
+
+## Schritt 1: Code-Ausführung aktivieren
+
+Claude liest Skills über die Code-Ausführung. Ist sie aus, kennt Claude nur den Skill-Namen und arbeitet nicht nach dem FPRE-Workflow.
+
+1. `https://claude.ai/settings/capabilities` öffnen (Einstellungen > Capabilities).
+2. "Code execution and file creation" einschalten. Derselbe Schalter erscheint als Banner unter Customize > Skills ("Turn on").
+
+Bei Team/Enterprise gibt der Owner die Funktion in den Organisationseinstellungen frei, bevor Mitglieder sie einschalten können.
+
+## Schritt 2: FPRE MCP-Server als Connector verbinden
+
+### Variante A: Team oder Enterprise, Owner richtet den Connector für die Organisation ein
+
+1. `https://claude.ai/admin-settings/connectors` öffnen.
+2. "Add custom connector" wählen.
+3. Name: `FPRE Tools`
+4. Remote MCP server URL: `https://mcp.fpre.ch/`
+5. "Advanced settings" aufklappen: OAuth Client ID und OAuth Client Secret von FPRE eintragen.
+6. "Add" bestätigen.
+
+Mitglieder verbinden den Connector danach mit einem Klick in ihren eigenen Einstellungen unter `https://claude.ai/settings/connectors`. Zugangsdaten müssen sie nicht eingeben.
+
+### Variante B: Pro oder Max, Einzelnutzer
+
+1. `https://claude.ai/settings/connectors` öffnen.
+2. "Add custom connector" wählen.
+3. Name `FPRE Tools`, URL `https://mcp.fpre.ch/`.
+4. "Advanced settings" aufklappen: OAuth Client ID und OAuth Client Secret von FPRE eintragen.
+5. "Add" bestätigen und den Connector mit "Connect" verbinden. Ein Login-Dialog erscheint nicht, die Verbindung wird direkt bestätigt.
+
+### Prüfen
+
+1. Neuen Chat öffnen. Unter dem Plus-Symbol im Eingabefeld muss "FPRE Tools" mit aktivierten Tools erscheinen.
+2. Beispielanfrage: "Welches Makrolagerating hat 8001 Zürich für Mietwohnungen?" Claude ruft das Tool `makrat` auf und zeigt die Ratings.
+
+## Schritt 3: Plugins installieren
+
+### Variante A: Team oder Enterprise, Owner lädt die ZIPs für die Organisation hoch
+
+1. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Upload a plugin" wählen.
+2. `fpre-tools-skills-<version>-claude.zip` hochladen.
+3. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
+4. Im Tab Inventory je Plugin unter "Default access" die Freigabe setzen: "Installed by default" installiert es bei allen Mitgliedern, "Available to install" zeigt es den Mitgliedern unter Discover.
+
+Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
+
+Alternativ lädt der Owner die ZIPs in seinem eigenen Konto unter Customize > Plugins hoch und gibt sie dort mit "Publish to org" für die Organisation frei.
+
+### Variante B: Pro oder Max, Einzelnutzer
+
+1. `https://claude.ai/settings/plugins` öffnen (Customize > Plugins) und `fpre-tools-skills-<version>-claude.zip` hochladen.
+2. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
+3. Die Skills erscheinen unter Customize > Skills und im `/`-Menü des Chats. Sie sind damit auch in Claude Desktop, Mobile, Cowork und Claude Code verfügbar.
+
+### Neue Versionen
+
+FPRE informiert per Mail über neue Versionen. Das alte Plugin entfernen und das neue ZIP hochladen, in Variante A danach die Freigabe nach Schritt 4 erneut setzen.
+
+## Schritt 4: Prüfen
+
+1. Beispielanfrage: "Bewerte ein Einfamilienhaus an der Bahnhofstrasse 1, 8001 Zürich. Wohnfläche 150 m², Baujahr 2010, guter Zustand, Grundstück 400 m²." Der Skill `fpre-bewertung` sollte die Pflichtinputs erfragen und vor dem Bewertungsaufruf eine Freigabe verlangen.
+2. Artefakte: "Öffne die FPRE-Preisspektren." Claude stellt die Oberfläche als Artefakt bereit. Beim ersten Abruf von Werten fragt Claude nach der Freigabe des Connectors "FPRE Tools", diese bestätigen.
+
+## Hinweise
+
+- **Authentifizierung**: Der FPRE MCP-Server verwendet OAuth 2.0 Authorization Code Flow mit PKCE. Es gibt keinen Benutzer-Login, der Server löst Client ID und Secret bei Microsoft Entra ID ein. Refresh-Tokens verwaltet Claude automatisch.
+- **Tools werden dynamisch geladen**: Neue oder geänderte Tools des FPRE MCP-Servers erscheinen ohne Neueinrichtung.
+- **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
+
+## Troubleshooting
+
+| Symptom | Ursache und Lösung |
+|---|---|
+| Connector lässt sich nicht verbinden | Client ID oder Secret falsch eingetragen. Unter Advanced settings prüfen, Leerzeichen am Anfang und Ende entfernen. |
+| 401 Unauthorized beim Tool-Aufruf | Client Secret abgelaufen oder falsch. Neues Secret bei support@fpre.ch anfordern. |
+| invalid_redirect_uri | Der Host des KI-Clients ist bei FPRE nicht freigegeben. An support@fpre.ch wenden. |
+| Tool-Aufruf liefert "Please provide zip code and city or coordinates" | Die Anfrage enthält keine Postleitzahl und keinen Ort. Beides angeben, für Mikrolage und Bewertungen zusätzlich Strasse und Hausnummer. |
+| Skill meldet, der FPRE-Server sei nicht verbunden | Schritt 2 nicht abgeschlossen. |
+| Plugin nach dem Upload bei Mitgliedern nicht sichtbar | Default access steht auf "Not available", oder Cowork und Skills sind für die Organisation nicht aktiviert. |
+| Hinweis "Executable files or settings may differ" | Informativ. Das Plugin enthält ein Script für die Spider-Grafik, Claude meldet dies bei jeder neuen Version. Keine Aktion nötig. |
+| Claude fragt nach der Nutzung, ruft andere Tools auf oder liefert keinen Spider | Code-Ausführung ist aus, siehe Schritt 1. |
+
+Support: support@fpre.ch

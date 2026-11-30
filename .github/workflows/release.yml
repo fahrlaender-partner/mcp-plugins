@@ -1,6 +1,6 @@
 # Erstellt im öffentlichen Repo fahrlaender-partner/mcp-plugins bei jedem Push auf main den Release v<version>,
-# sobald die Version in allen plugin.json erhöht wurde: ZIPs (pack.ps1) und PDFs (make-pdf.ps1) bauen,
-# Tag und Release anlegen, Dateien anhängen. Existiert der Tag bereits, endet der Lauf ohne Build.
+# sobald die Version in allen plugin.json erhöht wurde: PDFs (make-pdf.ps1) und ZIPs (pack.ps1) bauen,
+# Tag und Release anlegen, die drei Pakete FPRE-<Client>-<version>.zip anhängen. Existiert der Tag bereits, endet der Lauf ohne Build.
 # Die Pushes dorthin kommen aus dem privaten Repo mcp-plugins-source (publish.yml).
 # Im öffentlichen Repo holt ein manueller Start (workflow_dispatch) einen fehlenden Release nach.
 # Im privaten Repo entsteht nie ein Release. Manuell gestartet liegen die Dateien dort als Workflow-Artefakt
@@ -65,7 +65,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
-          $assets = (Get-ChildItem dist -Include *.zip, *.pdf -Recurse).FullName
+          $assets = @((Get-ChildItem dist -Filter "FPRE-*-$($env:TAG.TrimStart('v')).zip").FullName)
+          if ($assets.Count -ne 3) { throw "Erwartet 3 Pakete FPRE-<Client>-<version>.zip (Claude, ChatGPT, Copilot), gefunden: $($assets.Count)" }
           gh release create $env:TAG @assets --target $env:GITHUB_SHA --title $env:TAG.TrimStart("v") --generate-notes
 
       - uses: actions/upload-artifact@v4
