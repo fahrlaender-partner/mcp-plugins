@@ -6,6 +6,8 @@
 # (Build > Skills > Upload a skill). openai.yaml und SVG sind dort nicht vorgesehen.
 # Danach je Client ein Paket FPRE-<Client>-<version>.zip mit Anleitung (PDF aus make-pdf.ps1) und den ZIPs des Clients,
 # Copilot zusätzlich mit dem Agent-Icon. Ein GitHub-Release kennt keine Ordner, das Paket ersetzt sie.
+# Die Anleitung liegt zusätzlich einzeln als FPRE-Anleitung-<Client>-<version>.pdf in dist/, damit sie am Release
+# ohne Download des Pakets lesbar ist. Ohne Leerzeichen im Namen, weil GitHub sie in Asset-Namen durch Punkte ersetzt.
 # Fehlt das PDF, weil make-pdf.ps1 nicht lief, wird das Paket mit Warnung übersprungen.
 # Compress-Archive wird bewusst nicht verwendet: es schreibt unter Windows PowerShell 5.1 Backslashes in die
 # Eintragsnamen, was beim Entpacken auf Linux-Systemen zu kaputten Pfaden führt.
@@ -84,6 +86,10 @@ function New-ClientPackage {
         $zip.Dispose()
     }
     Write-Host "Paket erstellt: $zipPath"
+
+    $manualPath = Join-Path $distDir "FPRE-Anleitung-$Client-$Version.pdf"
+    Copy-Item -Force $Files[0] $manualPath
+    Write-Host "Anleitung erstellt: $manualPath"
 }
 
 function Get-ClientZips {

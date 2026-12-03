@@ -19,7 +19,7 @@ Je Client eine Anleitung, sie umfasst den FPRE MCP-Server und die Plugins:
 - [ChatGPT](docs/anleitung-chatgpt.md)
 - [Microsoft 365 Copilot](docs/anleitung-copilot.md)
 
-Unter [Releases](https://github.com/fahrlaender-partner/mcp-plugins/releases) liegt bei der aktuellen Version je Client ein Paket `FPRE-<Client>-<version>.zip` mit der Anleitung als PDF und den ZIP-Dateien zum Hochladen. ChatGPT Business/Enterprise kann das Repository `fahrlaender-partner/mcp-plugins` alternativ als Marketplace importieren.
+Unter [Releases](https://github.com/fahrlaender-partner/mcp-plugins/releases) liegt bei der aktuellen Version je Client ein Paket `FPRE-<Client>-<version>.zip` mit der Anleitung als PDF und den ZIP-Dateien zum Hochladen. Die Anleitung liegt dort auch einzeln als `FPRE-Anleitung-<Client>-<version>.pdf`, zum Lesen ohne Download des Pakets. ChatGPT Business/Enterprise kann das Repository `fahrlaender-partner/mcp-plugins` alternativ als Marketplace importieren.
 
 ## Lizenz
 
