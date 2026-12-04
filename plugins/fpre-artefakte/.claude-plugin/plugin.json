@@ -1,7 +1,7 @@
 {
   "name": "fpre-artefakte",
   "displayName": "FPRE Tools Artefakte",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Interaktive FPRE-Oberflächen als Claude-Artefakte: Erstellungskostenservice, Preisspektren und Diskontierungsmodell, mit Anbindung an den FPRE MCP-Server. Nur für Claude.",
   "author": {
     "name": "Fahrländer Partner AG",

@@ -74,9 +74,24 @@ Alternativ lädt der Owner die ZIPs in seinem eigenen Konto unter Customize > Pl
 2. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
 3. Die Skills erscheinen unter Customize > Skills und im `/`-Menü des Chats. Sie sind damit auch in Claude Desktop, Mobile, Cowork und Claude Code verfügbar.
 
+### Variante C: Team oder Enterprise, automatische Synchronisierung über GitHub
+
+Statt ZIP-Upload bezieht Claude die Plugins direkt aus dem privaten FPRE-Repository `fahrlaender-partner/mcp-plugins-claudesync` und übernimmt neue Versionen automatisch. Voraussetzung: ein GitHub-Konto des Owners und die Owner-Rolle in Claude.
+
+1. Den GitHub-Benutzernamen an support@fpre.ch melden, mit dem Vermerk "zuhanden IT". FPRE gewährt Lesezugriff auf `fahrlaender-partner/mcp-plugins-claudesync`.
+2. Die Einladung annehmen: Mail von GitHub öffnen und "Accept invitation" klicken, oder `https://github.com/fahrlaender-partner/mcp-plugins-claudesync` aufrufen, dort erscheint der Hinweis.
+3. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Sync from GitHub" wählen.
+4. Erscheint "Connect to GitHub", diesen Knopf wählen und den Zugriff bei GitHub bestätigen. GitHub führt zurück in den Dialog.
+5. Das Repository `fahrlaender-partner/mcp-plugins-claudesync` eingeben, "Sync automatically" einschalten und hinzufügen.
+6. Im Tab Inventory je Plugin unter "Default access" die Freigabe setzen, wie in Variante A, Schritt 4.
+
+Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
+
 ### Neue Versionen
 
-FPRE informiert per Mail über neue Versionen. Das alte Plugin entfernen und das neue ZIP hochladen, in Variante A danach die Freigabe nach Schritt 4 erneut setzen.
+Variante C: Claude übernimmt neue Versionen automatisch, meist innert Minuten nach der Freigabe durch FPRE. Bei jeder neuen Version erscheint ein informativer Hinweis, siehe Troubleshooting.
+
+Varianten A und B: FPRE informiert per Mail über neue Versionen. Das alte Plugin entfernen und das neue ZIP hochladen, in Variante A danach die Freigabe nach Schritt 4 erneut setzen.
 
 ## Schritt 4: Prüfen
 
@@ -99,6 +114,7 @@ FPRE informiert per Mail über neue Versionen. Das alte Plugin entfernen und das
 | Tool-Aufruf liefert "Please provide zip code and city or coordinates" | Die Anfrage enthält keine Postleitzahl und keinen Ort. Beides angeben, für Mikrolage und Bewertungen zusätzlich Strasse und Hausnummer. |
 | Skill meldet, der FPRE-Server sei nicht verbunden | Schritt 2 nicht abgeschlossen. |
 | Plugin nach dem Upload bei Mitgliedern nicht sichtbar | Default access steht auf "Not available", oder Cowork und Skills sind für die Organisation nicht aktiviert. |
+| Repository `mcp-plugins-claudesync` im Dialog "Sync from GitHub" nicht auffindbar | Einladung noch nicht angenommen, oder das in Claude verbundene GitHub-Konto ist nicht das bei FPRE gemeldete. Einladung unter `https://github.com/fahrlaender-partner/mcp-plugins-claudesync` annehmen, sonst support@fpre.ch, Vermerk "zuhanden IT". |
 | Hinweis "Executable files or settings may differ" | Informativ. Das Plugin enthält ein Script für die Spider-Grafik, Claude meldet dies bei jeder neuen Version. Keine Aktion nötig. |
 | Claude fragt nach der Nutzung, ruft andere Tools auf oder liefert keinen Spider | Code-Ausführung ist aus, siehe Schritt 1. |
 
