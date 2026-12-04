@@ -76,14 +76,17 @@ Alternativ lädt der Owner die ZIPs in seinem eigenen Konto unter Customize > Pl
 
 ### Variante C: Team oder Enterprise, automatische Synchronisierung über GitHub
 
-Statt ZIP-Upload bezieht Claude die Plugins direkt aus dem privaten FPRE-Repository `fahrlaender-partner/mcp-plugins-claudesync` und übernimmt neue Versionen automatisch. Voraussetzung: ein GitHub-Konto des Owners und die Owner-Rolle in Claude.
+Statt ZIP-Upload bezieht Claude die Plugins direkt aus dem privaten FPRE-Repository `fahrlaender-partner/mcp-plugins-claudesync` und übernimmt neue Versionen automatisch. Voraussetzung: ein GitHub-Konto und die Owner-Rolle in Claude.
 
 1. Den GitHub-Benutzernamen an support@fpre.ch melden, mit dem Vermerk "zuhanden IT". FPRE gewährt Lesezugriff auf `fahrlaender-partner/mcp-plugins-claudesync`.
 2. Die Einladung annehmen: Mail von GitHub öffnen und "Accept invitation" klicken, oder `https://github.com/fahrlaender-partner/mcp-plugins-claudesync` aufrufen, dort erscheint der Hinweis.
-3. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Sync from GitHub" wählen.
-4. Erscheint "Connect to GitHub", diesen Knopf wählen und den Zugriff bei GitHub bestätigen. GitHub führt zurück in den Dialog.
-5. Das Repository `fahrlaender-partner/mcp-plugins-claudesync` eingeben, "Sync automatically" einschalten und hinzufügen.
-6. Im Tab Inventory je Plugin unter "Default access" die Freigabe setzen, wie in Variante A, Schritt 4.
+3. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Sync from GitHub" wählen. Ist noch kein GitHub-Konto verbunden, erscheint zuerst "Connect to GitHub": wählen und bei GitHub bestätigen.
+4. Im Dialog "Sync from GitHub":
+   - Repository im Auswahlfeld: `fahrlaender-partner/mcp-plugins-claudesync`
+   - Marketplace name: vorgeschlagenen Namen übernehmen
+   - "Sync automatically" eingeschaltet lassen
+   - Default access: "Installed by default" installiert die Plugins bei allen Mitgliedern, "Available to install" zeigt sie unter Discover.
+5. "Create" wählen. Unter dem Tab Marketplaces erscheint der Eintrag mit "Synced" und 2 items, im Tab Inventory die Plugins "FPRE Tools Skills" und "FPRE Tools Artefakte".
 
 Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
 
@@ -115,6 +118,7 @@ Varianten A und B: FPRE informiert per Mail über neue Versionen. Das alte Plugi
 | Skill meldet, der FPRE-Server sei nicht verbunden | Schritt 2 nicht abgeschlossen. |
 | Plugin nach dem Upload bei Mitgliedern nicht sichtbar | Default access steht auf "Not available", oder Cowork und Skills sind für die Organisation nicht aktiviert. |
 | Repository `mcp-plugins-claudesync` im Dialog "Sync from GitHub" nicht auffindbar | Einladung noch nicht angenommen, oder das in Claude verbundene GitHub-Konto ist nicht das bei FPRE gemeldete. Einladung unter `https://github.com/fahrlaender-partner/mcp-plugins-claudesync` annehmen, sonst support@fpre.ch, Vermerk "zuhanden IT". |
+| Meldung "Your GitHub account or the Claude GitHub App can't access fahrlaender-partner/mcp-plugins-claudesync" | Einladung noch nicht angenommen, oder in Claude ist ein anderes GitHub-Konto verbunden als das bei FPRE gemeldete. Einladung annehmen, sonst support@fpre.ch, Vermerk "zuhanden IT". |
 | Hinweis "Executable files or settings may differ" | Informativ. Das Plugin enthält ein Script für die Spider-Grafik, Claude meldet dies bei jeder neuen Version. Keine Aktion nötig. |
 | Claude fragt nach der Nutzung, ruft andere Tools auf oder liefert keinen Spider | Code-Ausführung ist aus, siehe Schritt 1. |
 
