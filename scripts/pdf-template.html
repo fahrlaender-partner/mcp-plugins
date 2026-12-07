@@ -5,15 +5,14 @@
 <title>{{title}}</title>
 <style>
   /* Nach der FPRE-Berichtsvorlage "02 Bericht.dotx": Arial 9 pt schwarz, Ränder links 40 mm und rechts 18 mm,
-     Linien 0.25 pt, Rot nur für "AG" im Adressblock. Kapitel beginnen bewusst nicht auf einer neuen Seite,
-     und Tabellen haben 9 statt 7 pt, damit die Anleitung kompakt und lesbar bleibt. */
+     Linien 0.25 pt. Kapitel beginnen bewusst nicht auf einer neuen Seite, Tabellen haben 9 statt 7 pt, damit die
+     Anleitung kompakt und lesbar bleibt, und "AG" im Adressblock ist schwarz statt rot. */
   :root {
     --text: #000000;
     --muted: #808080;
     --rule: 0.25pt solid #000000;
     --link: #0000FF;
     --box: #0200DC;
-    --accent: #FF0000;
     --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
     --font-mono: Consolas, "Courier New", monospace;
   }
@@ -30,7 +29,6 @@
   .cover-subtitle strong { font-weight: bold; }
   .cover-logo { top: 50mm; width: 29mm; }
   .cover-address { top: 232mm; border-top: var(--rule); padding-top: 4mm; line-height: 1.25; }
-  .cover-address .ag { color: var(--accent); }
   .cover-address .columns { display: grid; grid-template-columns: 38mm auto; }
   .cover-address .gap { height: 3.5mm; }
 
@@ -71,8 +69,8 @@
   <div class="cover-subtitle"><strong>Anleitung</strong><br>Version {{version}}, {{date}}<br>Fahrländer Partner AG</div>
   <img class="cover-logo" src="{{logo}}" alt="FPRE">
   <div class="cover-address">
-    Fahrländer Partner <span class="ag">AG</span><br>
-    Raumentwicklung <span class="ag">AG</span>
+    Fahrländer Partner AG<br>
+    Raumentwicklung AG
     <div class="columns">
       <div>Seebahnstrasse 89<br>8003 Zürich<div class="gap"></div>+41 44 466 70 00<br>info@fpre.ch<br>www.fpre.ch</div>
       <div>Fabrikstrasse 20A<br>3012 Bern<div class="gap"></div>+41 31 348 70 00<br>bern@fpre.ch<br>www.fpre.ch</div>
