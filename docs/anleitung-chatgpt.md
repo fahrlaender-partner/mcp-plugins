@@ -1,15 +1,17 @@
 # Anleitung: FPRE Tools in ChatGPT
 
-Fahrländer Partner AG, November 2026
+Fahrländer Partner AG, Dezember 2026
 
-Die Nutzung der FPRE Tools in ChatGPT besteht aus zwei Teilen:
+Die FPRE Tools in ChatGPT bestehen aus zwei Bausteinen:
 
-1. **FPRE MCP-Server** `https://mcp.fpre.ch`: liefert die Bewertungs- und Lagetools von Fahrländer Partner (hedonische Marktwerte, DCF, Makro- und Mikrolage, Landwerte, Baukosten, Preisspektren). Die Verbindung braucht die von FPRE zugestellte Client ID und das Client Secret.
-2. **Plugin "FPRE Tools Skills"**: enthält die Skills `fpre-bewertung`, `fpre-standortanalyse` und `fpre-diskontierungssatz`, die ChatGPT durch Bewertungen, Standortanalysen und die Herleitung von Diskontierungssätzen führen. Datei `fpre-tools-skills-<version>-chatgpt.zip`. Organisationen können es alternativ aus dem öffentlichen GitHub-Repo `fahrlaender-partner/mcp-plugins` importieren.
+- **FPRE MCP-Server**: Die Grundlage. Er stellt die FPRE-Modelle und Daten in Ihrer KI-Anwendung bereit.
+- **FPRE Skills**: Hinterlegte Arbeitsanleitungen, die Ihren KI-Assistenten durch Bewertungen und Standortanalysen führen. Sie geben den Abfragen eine klare Struktur und sichern die Qualität der Resultate.
 
-Beide Teile sind nötig. Ohne verbundenen MCP-Server findet das Plugin keine Tools. Das Plugin enthält keine Zugangsdaten.
+Die FPRE Artefakte, interaktive Oberflächen für Erstellungskosten, Preisspektren und das Diskontierungsmodell, sind nur für Claude verfügbar.
 
-FPRE stellt die Dateien als Paket `FPRE-ChatGPT-<version>.zip` zu. Es enthält diese Anleitung und das Plugin-ZIP. Das Paket entpacken, das Plugin-ZIP selbst aber nicht: ChatGPT erwartet es beim Hochladen als ZIP.
+Beide Bausteine sind nötig. Ohne verbundenen MCP-Server finden die Skills keine Tools. Die Skills enthalten keine Zugangsdaten.
+
+Die Skills kommen als Plugin "FPRE Tools Skills". Mit dem empfohlenen Import aus GitHub bezieht ChatGPT es direkt von FPRE. Für den manuellen Upload stellt FPRE das Paket `FPRE-ChatGPT-<version>.zip` zu, mit dieser Anleitung und dem Plugin-ZIP. Das Paket entpacken, das Plugin-ZIP selbst aber nicht: ChatGPT erwartet es beim Hochladen als ZIP.
 
 ## Voraussetzungen
 
@@ -48,19 +50,9 @@ Mitarbeitende müssen keine Zugangsdaten eingeben. Die App erscheint bei ihnen u
 1. Neuen Chat öffnen, über das Plus-Symbol die App "FPRE Tools" wählen.
 2. Beispielanfrage: "Welches Makrolagerating hat 8001 Zürich für Mietwohnungen?" ChatGPT ruft das Tool `makrat` auf und zeigt die Ratings.
 
-## Schritt 2: Plugin "FPRE Tools Skills" installieren
+## Schritt 2: Skills installieren
 
-### Variante A: Business oder Enterprise, Admin lädt das ZIP für den Workspace hoch
-
-1. `https://chatgpt.com/admin` öffnen, Workspace wählen, "Plugins" öffnen. Die Seite hat die Form `https://admin.openai.com/workspace/<workspace-id>/plugins`.
-2. "Add" und "Upload plugin" wählen, `fpre-tools-skills-<version>-chatgpt.zip` hochladen.
-3. Verfügbarkeit für den Workspace setzen. Bei Enterprise lässt sich der Zugriff pro Rolle einschränken.
-
-Bei Enterprise ist die Berechtigung "Upload plugins" standardmässig aus und muss vom Owner aktiviert werden.
-
-Neue Versionen lädt der Admin auf der Detailseite des Plugins mit "Upload new version" hoch.
-
-### Variante B: Business oder Enterprise, Admin importiert aus GitHub
+### Empfehlung: automatische Synchronisierung über GitHub (Business oder Enterprise)
 
 Voraussetzung: ein GitHub-Konto des Admins. Das Repo ist öffentlich, eine Einladung von FPRE ist nicht nötig.
 
@@ -70,16 +62,37 @@ Ausserdem: Das GitHub-Plugin von OpenAI ist im Workspace aktiviert und für die 
 2. Repository-URL `https://github.com/fahrlaender-partner/mcp-plugins` eintragen, Pfad und Branch leer lassen, "Import marketplace".
 3. Risikohinweis zu Plugins ausserhalb von OpenAI bestätigen, "Continue".
 4. "Connect GitHub" > "Continue to GitHub" und mit dem eigenen GitHub-Konto autorisieren.
-5. Verfügbarkeit wie in Variante A, Schritt 3.
+5. Verfügbarkeit für den Workspace setzen. Bei Enterprise lässt sich der Zugriff pro Rolle einschränken.
 
-ChatGPT synchronisiert importierte Marketplaces täglich. Sofort aktualisieren: unter "Marketplaces" den Eintrag wählen und "Sync now" ausführen.
+ChatGPT synchronisiert importierte Marketplaces täglich und übernimmt neue Versionen damit automatisch. Sofort aktualisieren: unter "Marketplaces" den Eintrag wählen und "Sync now" ausführen.
 
-### Variante C: Plus oder Pro, Einzelnutzer
+### Alternative A: Business oder Enterprise, Admin lädt das ZIP für den Workspace hoch
+
+1. `https://chatgpt.com/admin` öffnen, Workspace wählen, "Plugins" öffnen. Die Seite hat die Form `https://admin.openai.com/workspace/<workspace-id>/plugins`.
+2. "Add" und "Upload plugin" wählen, `fpre-tools-skills-<version>-chatgpt.zip` hochladen.
+3. Verfügbarkeit für den Workspace setzen. Bei Enterprise lässt sich der Zugriff pro Rolle einschränken.
+
+Bei Enterprise ist die Berechtigung "Upload plugins" standardmässig aus und muss vom Owner aktiviert werden.
+
+Neue Versionen lädt der Admin auf der Detailseite des Plugins mit "Upload new version" hoch.
+
+### Alternative B: Plus oder Pro, Einzelnutzer
 
 1. `https://chatgpt.com/plugins` öffnen (Seitenleiste > Plugins), "Add" wählen und `fpre-tools-skills-<version>-chatgpt.zip` hochladen.
 2. Das Plugin erscheint unter "Personal" und ist in neuen Chats aktiv.
 
 Bei einer neuen Version das Plugin über das Drei-Punkte-Menü aktualisieren oder entfernen und das neue ZIP hochladen.
+
+### Über neue Versionen informiert werden
+
+Für die Alternativen A und B. FPRE veröffentlicht jede neue Version unter `https://github.com/fahrlaender-partner/mcp-plugins/releases`. Benachrichtigung einrichten, ein kostenloses GitHub-Konto genügt:
+
+1. `https://github.com/fahrlaender-partner/mcp-plugins` öffnen und mit dem eigenen GitHub-Konto anmelden.
+2. Rechts neben dem Namen **mcp-plugins** auf den Pfeil bei **Watch** klicken und **Custom** wählen.
+3. Im Dialog "Subscribe to events for fahrlaender-partner/mcp-plugins" **Releases** anhaken, **Apply**.
+4. Für die Benachrichtigung per Mail: `https://github.com/settings/notifications` öffnen und unter **Watching** die Option **Email** einschalten.
+
+Ohne GitHub-Konto: den Feed `https://github.com/fahrlaender-partner/mcp-plugins/releases.atom` in einem RSS-Reader abonnieren.
 
 ## Schritt 3: Prüfen
 
@@ -103,8 +116,8 @@ Der Skill `fpre-bewertung` sollte die Pflichtinputs erfragen und vor dem Bewertu
 | invalid_redirect_uri | Der Host des KI-Clients ist bei FPRE nicht freigegeben. An support@fpre.ch wenden. |
 | Tool-Aufruf liefert "Please provide zip code and city or coordinates" | Die Anfrage enthält keine Postleitzahl und keinen Ort. Beides angeben, für Mikrolage und Bewertungen zusätzlich Strasse und Hausnummer. |
 | Skill meldet, der FPRE-Server sei nicht verbunden | Schritt 1 nicht abgeschlossen. |
-| "Import marketplace" ausgegraut oder "GitHub is disabled by your admin" | GitHub-Plugin im Workspace aktivieren und für die Rolle des Admins freigeben, siehe Schritt 2, Variante B. |
+| "Import marketplace" ausgegraut oder "GitHub is disabled by your admin" | GitHub-Plugin im Workspace aktivieren und für die Rolle des Admins freigeben, siehe Schritt 2, Empfehlung. |
 | Import endet mit "Could not check marketplace import status", kein Marketplace angelegt | Die GitHub-Verbindung fehlt oder ist abgelaufen. Unter `https://github.com/settings/applications` prüfen, welches Konto mit ChatGPT verbunden ist, und die Verbindung neu autorisieren. Repository-URL auf Tippfehler prüfen. |
-| "Failed to install plugin" beim Klick auf + bei einem importierten Plugin | Marketplace-Eintrag leer oder veraltet. Admin console > Plugins > Marketplaces > `mcp-plugins` > "Sync now". Hilft das nicht: Marketplace entfernen und erneut importieren, siehe Schritt 2, Variante B. |
+| "Failed to install plugin" beim Klick auf + bei einem importierten Plugin | Marketplace-Eintrag leer oder veraltet. Admin console > Plugins > Marketplaces > `mcp-plugins` > "Sync now". Hilft das nicht: Marketplace entfernen und erneut importieren, siehe Schritt 2, Empfehlung. |
 
 Support: support@fpre.ch

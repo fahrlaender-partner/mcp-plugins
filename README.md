@@ -8,7 +8,7 @@ Die Skills funktionieren nur mit dem FPRE MCP-Server. Dafür braucht es einen Ve
 
 | Plugin | Skills | Clients |
 |---|---|---|
-| FPRE Tools Skills (`plugins/fpre-tools`) | `fpre-bewertung`: geführte Immobilienbewertung. `fpre-standortanalyse`: Makro- und Mikrolage. `fpre-diskontierungssatz`: Herleitung des Diskontierungssatzes. | Claude, ChatGPT, Codex, Microsoft 365 Copilot |
+| FPRE Tools Skills (`plugins/fpre-tools`) | `fpre-bewertung`: geführte Immobilienbewertung. `fpre-standortanalyse`: Makro- und Mikrolage. | Claude, ChatGPT, Codex, Microsoft 365 Copilot |
 | FPRE Tools Artefakte (`plugins/fpre-artefakte`) | `fpre-erstellungskostenservice`, `fpre-preisspektren`, `fpre-diskontierungsmodell`: interaktive Oberflächen als Claude-Artefakt | nur Claude |
 
 ## Installation

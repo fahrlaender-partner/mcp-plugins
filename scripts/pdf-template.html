@@ -3,76 +3,79 @@
 <head>
 <meta charset="utf-8">
 <title>{{title}}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  /* Farben, Schriften, Radien und Abstände aus dem IMBAS-Design-System (tokens.json). */
+  /* Nach der FPRE-Berichtsvorlage "02 Bericht.dotx": Arial 9 pt schwarz, Ränder links 40 mm und rechts 18 mm,
+     Linien 0.25 pt, Rot nur für "AG" im Adressblock. Kapitel beginnen bewusst nicht auf einer neuen Seite,
+     und Tabellen haben 9 statt 7 pt, damit die Anleitung kompakt und lesbar bleibt. */
   :root {
-    --text: #1e2a3b;
-    --text-secondary: #475669;
-    --text-muted: #64758b;
-    --text-subtle: #94a4b8;
-    --surface: #ffffff;
-    --surface-subtle: #f8fafc;
-    --surface-muted: #f1f5f9;
-    --border: #e2e8f0;
-    --border-strong: #ccd5e1;
-    --primary: #2e72e0;
-    --primary-soft: #ddebfe;
-    --radius-md: 6px;
-    --radius-xl: 12px;
-    --font-sans: "Inter", system-ui, sans-serif;
-    --font-mono: "Inconsolata", ui-monospace, monospace;
+    --text: #000000;
+    --muted: #808080;
+    --rule: 0.25pt solid #000000;
+    --link: #0000FF;
+    --box: #0200DC;
+    --accent: #FF0000;
+    --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    --font-mono: Consolas, "Courier New", monospace;
   }
-  @page { size: A4; margin: 20mm 20mm 22mm 20mm; }
-  html { font-family: var(--font-sans); color: var(--text); background: var(--surface); }
-  body { margin: 0; font-size: 10.5pt; line-height: 1.5; }
+  @page { size: A4; margin: 17mm 18mm 15mm 40mm; }
+  @page :first { margin-top: 12mm; }
+  html { font-family: var(--font); color: var(--text); background: #ffffff; }
+  body { margin: 0; font-size: 9pt; line-height: 1.3; }
 
-  .cover { height: 247mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
-  .cover-title { font-size: 28pt; font-weight: 600; line-height: 1.25; letter-spacing: -0.5px; margin: 60mm 0 0 0; }
-  .cover-date { font-size: 12pt; color: var(--text-muted); margin-top: 6mm; }
-  .cover-footer { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--border); padding-top: 6mm; }
-  .cover-logo { width: 20mm; }
-  .cover-address { display: flex; gap: 14mm; font-size: 9pt; line-height: 1.45; color: var(--text-secondary); }
-  .cover-address strong { color: var(--text); font-weight: 600; }
+  .cover { position: relative; height: 268mm; break-after: page; }
+  .cover > * { position: absolute; left: 0; right: 0; }
+  .cover-label { top: 0; font-size: 7pt; font-weight: bold; color: var(--muted); padding-bottom: 1.5mm; border-bottom: var(--rule); }
+  .cover-title { top: 7mm; font-size: 25pt; font-weight: bold; line-height: 1.2; }
+  .cover-subtitle { top: 32mm; padding-bottom: 2.5mm; border-bottom: var(--rule); }
+  .cover-subtitle strong { font-weight: bold; }
+  .cover-logo { top: 50mm; width: 29mm; }
+  .cover-address { top: 232mm; border-top: var(--rule); padding-top: 4mm; line-height: 1.25; }
+  .cover-address .ag { color: var(--accent); }
+  .cover-address .columns { display: grid; grid-template-columns: 38mm auto; }
+  .cover-address .gap { height: 3.5mm; }
 
-  h1 { font-size: 20pt; font-weight: 600; line-height: 1.25; letter-spacing: -0.3px; margin: 0 0 6mm 0; }
-  h2 { font-size: 15pt; font-weight: 600; line-height: 1.3; margin: 10mm 0 3mm 0; padding-bottom: 1.5mm; border-bottom: 1px solid var(--border); break-after: avoid; }
-  h2:first-of-type { margin-top: 0; }
-  h3 { font-size: 11.5pt; font-weight: 600; margin: 6mm 0 2mm 0; break-after: avoid; }
-  h4 { font-size: 10.5pt; font-weight: 600; margin: 4mm 0 1.5mm 0; break-after: avoid; }
-  p { margin: 0 0 3mm 0; }
-  a { color: var(--primary); text-decoration: none; word-break: break-all; }
-  strong { font-weight: 600; }
-  ul, ol { margin: 0 0 3mm 0; padding-left: 6mm; }
+  h1 { font-size: 25pt; font-weight: bold; line-height: 1.2; margin: 0 0 4mm 0; }
+  h2 { font-size: 25pt; font-weight: bold; line-height: 1.2; margin: 10mm 0 4mm 0; padding: 2.5mm 0 3mm 0; border-top: var(--rule); border-bottom: var(--rule); break-after: avoid; }
+  main > h2:first-child { margin-top: 0; }
+  h3 { font-size: 9pt; font-weight: bold; margin: 5mm 0 2mm 0; padding-top: 3mm; border-top: var(--rule); break-after: avoid; }
+  h2 + h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+  h4 { font-size: 9pt; font-weight: bold; margin: 4mm 0 1.5mm 0; break-after: avoid; }
+  p { margin: 0 0 2mm 0; }
+  a { color: var(--link); text-decoration: none; word-break: break-all; }
+  strong { font-weight: bold; }
+  ul, ol { margin: 0 0 2mm 0; padding-left: 5mm; }
+  ul { list-style: none; }
+  ul > li { position: relative; }
+  ul > li::before { content: "–"; position: absolute; left: -5mm; }
   li { margin-bottom: 1mm; }
   li > ul, li > ol { margin-top: 1mm; }
 
-  code { font-family: var(--font-mono); font-size: 9.5pt; color: var(--text-secondary); background: var(--surface-muted); padding: 0.3mm 1.2mm; border-radius: var(--radius-md); word-break: break-all; }
-  pre { font-family: var(--font-mono); font-size: 9.5pt; line-height: 1.45; background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 3mm 4mm; margin: 0 0 3mm 0; white-space: pre-wrap; break-inside: avoid; }
-  pre code { background: none; padding: 0; color: var(--text); }
+  code { font-family: var(--font-mono); font-size: 9pt; word-break: break-all; }
+  pre { font-family: var(--font); font-size: 9pt; line-height: 1.3; border: var(--rule); border-color: var(--box); padding: 2mm 2.5mm; margin: 0 0 2mm 0; white-space: pre-wrap; break-inside: avoid; }
+  pre code { font-family: var(--font); word-break: normal; }
 
-  table { border-collapse: collapse; width: 100%; margin: 0 0 4mm 0; font-size: 9.5pt; break-inside: auto; }
-  th, td { text-align: left; vertical-align: top; padding: 2mm 2.5mm; border-bottom: 1px solid var(--border); }
-  th { background: var(--surface-subtle); font-weight: 600; color: var(--text-secondary); border-bottom: 1px solid var(--border-strong); }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 3mm 0; font-size: 9pt; break-inside: auto; border-top: var(--rule); border-bottom: var(--rule); }
+  th, td { text-align: left; vertical-align: top; padding: 1.5mm 3mm 1.5mm 0; border-bottom: var(--rule); }
+  th { font-weight: bold; }
   tr { break-inside: avoid; }
 
-  blockquote { margin: 0 0 3mm 0; padding: 2.5mm 4mm; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text-secondary); }
+  blockquote { margin: 0 0 2mm 0; padding: 2mm 2.5mm; border: var(--rule); border-color: var(--box); }
   blockquote p:last-child { margin-bottom: 0; }
-  hr { border: 0; border-top: 1px solid var(--border); margin: 6mm 0; }
+  hr { border: 0; border-top: var(--rule); margin: 5mm 0; }
 </style>
 </head>
 <body>
 <section class="cover">
-  <div>
-    <div class="cover-title">{{title}}</div>
-    <div class="cover-date">{{date}}</div>
-  </div>
-  <div class="cover-footer">
-    <img class="cover-logo" src="{{logo}}" alt="FPRE">
-    <div class="cover-address">
-      <div><strong>Fahrländer Partner AG</strong><br>Seebahnstrasse 89<br>8003 Zürich<br>+41 44 466 70 00<br>info@fpre.ch</div>
-      <div><strong>Raumentwicklung AG</strong><br>Münzrain 10<br>3005 Bern<br>+41 31 348 70 00<br>bern@fpre.ch</div>
+  <div class="cover-label">FPRE Tools</div>
+  <div class="cover-title">{{title}}</div>
+  <div class="cover-subtitle"><strong>Anleitung</strong><br>Version {{version}}, {{date}}<br>Fahrländer Partner AG</div>
+  <img class="cover-logo" src="{{logo}}" alt="FPRE">
+  <div class="cover-address">
+    Fahrländer Partner <span class="ag">AG</span><br>
+    Raumentwicklung <span class="ag">AG</span>
+    <div class="columns">
+      <div>Seebahnstrasse 89<br>8003 Zürich<div class="gap"></div>+41 44 466 70 00<br>info@fpre.ch<br>www.fpre.ch</div>
+      <div>Fabrikstrasse 20A<br>3012 Bern<div class="gap"></div>+41 31 348 70 00<br>bern@fpre.ch<br>www.fpre.ch</div>
     </div>
   </div>
 </section>

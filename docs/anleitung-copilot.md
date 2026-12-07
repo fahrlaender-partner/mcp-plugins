@@ -1,6 +1,13 @@
 # Anleitung: FPRE MCP-Server und FPRE Tools Skills in Microsoft 365 Copilot
 
-Fahrländer Partner AG, November 2026
+Fahrländer Partner AG, Dezember 2026
+
+Die FPRE Tools in Microsoft 365 Copilot bestehen aus zwei Bausteinen:
+
+- **FPRE MCP-Server**: Die Grundlage. Er stellt die FPRE-Modelle und Daten in Ihrer KI-Anwendung bereit.
+- **FPRE Skills**: Hinterlegte Arbeitsanleitungen, die Ihren KI-Assistenten durch Bewertungen und Standortanalysen führen. Sie geben den Abfragen eine klare Struktur und sichern die Qualität der Resultate.
+
+Die FPRE Artefakte, interaktive Oberflächen für Erstellungskosten, Preisspektren und das Diskontierungsmodell, sind nur für Claude verfügbar.
 
 Microsoft 365 Copilot nutzt den FPRE MCP-Server über einen Agenten, der in Copilot Studio erstellt und danach in Copilot Chat und Teams veröffentlicht wird. Es gibt zwei Arten von Agenten, die Wahl bestimmt den Funktionsumfang und die Kosten:
 
@@ -19,9 +26,9 @@ FPRE empfiehlt Weg A. Die Skills sorgen dafür, dass der Agent Pflichtangaben er
 - Power-Platform-Umgebung, in der Sie Agenten anlegen dürfen. Standard ist die Umgebung mit Typ "Default".
 - Client ID und Client Secret, die FPRE Ihnen zugestellt hat.
 - Für Weg A: Rolle Power Platform Admin oder Global Admin, um Pay-as-you-go einzurichten, und eine Azure-Subscription.
-- Für Weg A: die drei Skill-ZIPs von FPRE, `fpre-tools-skills-bewertung-<version>-copilot.zip`, `fpre-tools-skills-standortanalyse-<version>-copilot.zip` und `fpre-tools-skills-diskontierungssatz-<version>-copilot.zip`.
+- Für Weg A: die beiden Skill-ZIPs von FPRE, `fpre-tools-skills-bewertung-<version>-copilot.zip` und `fpre-tools-skills-standortanalyse-<version>-copilot.zip`.
 
-FPRE stellt die Dateien als Paket `FPRE-Copilot-<version>.zip` zu. Es enthält diese Anleitung, die drei Skill-ZIPs und das Agent-Icon `fpre-agent-icon.png`. Das Paket entpacken, die Skill-ZIPs selbst aber nicht: Copilot Studio erwartet sie beim Hochladen als ZIP.
+FPRE stellt die Dateien als Paket `FPRE-Copilot-<version>.zip` zu. Es enthält diese Anleitung, die beiden Skill-ZIPs und das Agent-Icon `fpre-agent-icon.png`. Das Paket entpacken, die Skill-ZIPs selbst aber nicht: Copilot Studio erwartet sie beim Hochladen als ZIP.
 
 Der FPRE MCP-Server verwendet OAuth 2.0 mit Client ID und Secret. Es findet kein Benutzer-Login statt, die Verbindung wird beim Anlegen des Tools einmal hergestellt.
 
@@ -66,9 +73,9 @@ Im Feld **Instructions** eintragen:
 ```text
 Du bist der FPRE Tools Agent von Fahrländer Partner AG.
 
-Dir stehen die FPRE Tools (MCP-Server mcp.fpre.ch) und die Skills fpre-standortanalyse, fpre-bewertung und fpre-diskontierungssatz zur Verfügung.
+Dir stehen die FPRE Tools (MCP-Server mcp.fpre.ch) und die Skills fpre-standortanalyse und fpre-bewertung zur Verfügung.
 
-Bei Fragen zu Lage, Standort, Makrolage oder Mikrolage den Skill fpre-standortanalyse laden, bei Bewertungsanfragen den Skill fpre-bewertung, bei Fragen zum Diskontierungssatz den Skill fpre-diskontierungssatz. Die Skills bestimmen Workflow, Toolaufrufe und Ausgabeformat.
+Bei Fragen zu Lage, Standort, Makrolage oder Mikrolage den Skill fpre-standortanalyse laden, bei Bewertungsanfragen den Skill fpre-bewertung. Die Skills bestimmen Workflow, Toolaufrufe und Ausgabeformat.
 ```
 
 Mehr braucht es nicht. Fachregeln, Schreibweise und Ausgabeformat stehen in den Skills.
@@ -104,9 +111,9 @@ Falls der Token-Tausch nach dem Authorize-Schritt fehlschlägt, an support@fpre.
 
 1. Im Tab **Build** rechts beim Abschnitt **Skills** auf das Plus-Symbol klicken, **Upload a skill** wählen.
 2. Im Dialog **Upload a skill** die Datei `fpre-tools-skills-standortanalyse-<version>-copilot.zip` ablegen oder per Klick auswählen.
-3. Vorgang mit `fpre-tools-skills-bewertung-<version>-copilot.zip` und `fpre-tools-skills-diskontierungssatz-<version>-copilot.zip` wiederholen.
+3. Vorgang mit `fpre-tools-skills-bewertung-<version>-copilot.zip` wiederholen.
 
-Die Skills erscheinen als Chips `fpre-standortanalyse`, `fpre-bewertung` und `fpre-diskontierungssatz`. Die ZIPs enthalten je eine `SKILL.md` mit Namen und Beschreibung im YAML-Kopf, dazu je nach Skill Referenzdateien und das Script für die Spider-Grafik der Mikrolage. Copilot Studio führt das Script selbst aus, es braucht keine Installation.
+Die Skills erscheinen als Chips `fpre-standortanalyse` und `fpre-bewertung`. Die ZIPs enthalten je eine `SKILL.md` mit Namen und Beschreibung im YAML-Kopf, dazu je nach Skill Referenzdateien und das Script für die Spider-Grafik der Mikrolage. Copilot Studio führt das Script selbst aus, es braucht keine Installation.
 
 ### Schritt 6: Websuche entfernen
 
@@ -159,6 +166,17 @@ Der Agent funktioniert gleich in Microsoft Teams unter **Apps**.
 - **Neue oder geänderte FPRE Tools**: Der Agent liest die Toolliste beim Verbinden. Chip "FPRE Tools" öffnen, Toolliste prüfen, bei Bedarf das Tool entfernen und gemäss Schritt 4 neu anlegen.
 - **Neues Client Secret**: Tool gemäss Schritt 4 neu anlegen, das alte entfernen.
 
+### Über neue Versionen informiert werden
+
+Copilot bezieht Skills nur per ZIP-Upload, eine automatische Synchronisierung gibt es nicht. FPRE veröffentlicht jede neue Version unter `https://github.com/fahrlaender-partner/mcp-plugins/releases`. Benachrichtigung einrichten, ein kostenloses GitHub-Konto genügt:
+
+1. `https://github.com/fahrlaender-partner/mcp-plugins` öffnen und mit dem eigenen GitHub-Konto anmelden.
+2. Rechts neben dem Namen **mcp-plugins** auf den Pfeil bei **Watch** klicken und **Custom** wählen.
+3. Im Dialog "Subscribe to events for fahrlaender-partner/mcp-plugins" **Releases** anhaken, **Apply**.
+4. Für die Benachrichtigung per Mail: `https://github.com/settings/notifications` öffnen und unter **Watching** die Option **Email** einschalten.
+
+Ohne GitHub-Konto: den Feed `https://github.com/fahrlaender-partner/mcp-plugins/releases.atom` in einem RSS-Reader abonnieren.
+
 ## Weg B: Standard-Agent nur mit FPRE Tools
 
 Dieser Weg entspricht der FPRE-Anleitung vom Juli 2026. Die Oberfläche des Standard-Agenten weicht von Weg A ab. Skills stehen hier nicht zur Verfügung, für Nutzer mit Microsoft 365 Copilot-Lizenz fallen keine Copilot Credits an.
@@ -191,7 +209,6 @@ Dieser Weg entspricht der FPRE-Anleitung vom Juli 2026. Die Oberfläche des Stan
 - **Custom Connector und DLP**: Der von Copilot Studio angelegte Connector ist unter `https://make.powerapps.com` > **Custom connectors** sichtbar und unterliegt den Data-Loss-Prevention-Richtlinien Ihrer Organisation. Blockiert eine DLP-Richtlinie Custom Connectors, schlägt die Verbindung fehl.
 - **Tools werden dynamisch geladen**: Änderungen am FPRE MCP-Server werden beim Verbinden erkannt. Die Toolbeschreibungen stammen vom Server.
 - **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
-- **Kein Git-Sync**: Copilot bezieht Skills nur per ZIP-Upload. FPRE informiert per Mail über neue Versionen.
 
 ## Troubleshooting
 

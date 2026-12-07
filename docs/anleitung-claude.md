@@ -1,16 +1,16 @@
 # Anleitung: FPRE Tools in Claude
 
-Fahrländer Partner AG, November 2026
+Fahrländer Partner AG, Dezember 2026
 
-Die Nutzung der FPRE Tools in Claude besteht aus drei Teilen:
+Die FPRE Tools in Claude bestehen aus drei Bausteinen:
 
-1. **FPRE MCP-Server** `https://mcp.fpre.ch`: liefert die Bewertungs- und Lagetools von Fahrländer Partner (hedonische Marktwerte, DCF, Makro- und Mikrolage, Landwerte, Baukosten, Preisspektren). Die Verbindung braucht die von FPRE zugestellte Client ID und das Client Secret.
-2. **Plugin "FPRE Tools Skills"**: enthält die Skills `fpre-bewertung`, `fpre-standortanalyse` und `fpre-diskontierungssatz`, die Claude durch Bewertungen, Standortanalysen und die Herleitung von Diskontierungssätzen führen. Datei `fpre-tools-skills-<version>-claude.zip`.
-3. **Plugin "FPRE Tools Artefakte"**, optional: enthält die Skills `fpre-erstellungskostenservice`, `fpre-preisspektren` und `fpre-diskontierungsmodell`. Sie öffnen interaktive Oberflächen als Claude-Artefakt, die ihre Werte direkt über den MCP-Server abrufen. Datei `fpre-artefakte-skills-<version>-claude.zip`.
+- **FPRE MCP-Server**: Die Grundlage. Er stellt die FPRE-Modelle und Daten in Ihrer KI-Anwendung bereit.
+- **FPRE Skills**: Hinterlegte Arbeitsanleitungen, die Ihren KI-Assistenten durch Bewertungen und Standortanalysen führen. Sie geben den Abfragen eine klare Struktur und sichern die Qualität der Resultate.
+- **FPRE Artefakte**: Optional für Claude verfügbar. Interaktive Oberflächen für Erstellungskosten, Preisspektren und das Diskontierungsmodell, die ihre Werte direkt über den MCP-Server abrufen.
 
-Die ersten beiden Teile sind nötig. Ohne verbundenen MCP-Server finden die Plugins keine Tools. Die Plugins enthalten keine Zugangsdaten.
+MCP-Server und Skills sind nötig. Ohne verbundenen MCP-Server finden Skills und Artefakte keine Tools. Sie enthalten keine Zugangsdaten.
 
-FPRE stellt die Dateien als Paket `FPRE-Claude-<version>.zip` zu. Es enthält diese Anleitung und die beiden Plugin-ZIPs. Das Paket entpacken, die Plugin-ZIPs selbst aber nicht: Claude erwartet sie beim Hochladen als ZIP.
+Skills und Artefakte kommen als Plugins "FPRE Tools Skills" und "FPRE Tools Artefakte". Mit der empfohlenen automatischen Synchronisierung bezieht Claude sie direkt von FPRE. Für den manuellen Upload stellt FPRE das Paket `FPRE-Claude-<version>.zip` zu, mit dieser Anleitung und den beiden Plugin-ZIPs. Das Paket entpacken, die Plugin-ZIPs selbst aber nicht: Claude erwartet sie beim Hochladen als ZIP.
 
 ## Voraussetzungen
 
@@ -55,26 +55,9 @@ Mitglieder verbinden den Connector danach mit einem Klick in ihren eigenen Einst
 1. Neuen Chat öffnen. Unter dem Plus-Symbol im Eingabefeld muss "FPRE Tools" mit aktivierten Tools erscheinen.
 2. Beispielanfrage: "Welches Makrolagerating hat 8001 Zürich für Mietwohnungen?" Claude ruft das Tool `makrat` auf und zeigt die Ratings.
 
-## Schritt 3: Plugins installieren
+## Schritt 3: Skills und Artefakte installieren
 
-### Variante A: Team oder Enterprise, Owner lädt die ZIPs für die Organisation hoch
-
-1. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Upload a plugin" wählen.
-2. `fpre-tools-skills-<version>-claude.zip` hochladen.
-3. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
-4. Im Tab Inventory je Plugin unter "Default access" die Freigabe setzen: "Installed by default" installiert es bei allen Mitgliedern, "Available to install" zeigt es den Mitgliedern unter Discover.
-
-Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
-
-Alternativ lädt der Owner die ZIPs in seinem eigenen Konto unter Customize > Plugins hoch und gibt sie dort mit "Publish to org" für die Organisation frei.
-
-### Variante B: Pro oder Max, Einzelnutzer
-
-1. `https://claude.ai/settings/plugins` öffnen (Customize > Plugins) und `fpre-tools-skills-<version>-claude.zip` hochladen.
-2. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
-3. Die Skills erscheinen unter Customize > Skills und im `/`-Menü des Chats. Sie sind damit auch in Claude Desktop, Mobile, Cowork und Claude Code verfügbar.
-
-### Variante C: Team oder Enterprise, automatische Synchronisierung über GitHub
+### Empfehlung: automatische Synchronisierung über GitHub (Team oder Enterprise)
 
 Statt ZIP-Upload bezieht Claude die Plugins direkt aus dem privaten FPRE-Repository `fahrlaender-partner/mcp-plugins-claudesync` und übernimmt neue Versionen automatisch. Voraussetzung: ein GitHub-Konto und die Owner-Rolle in Claude.
 
@@ -90,11 +73,39 @@ Statt ZIP-Upload bezieht Claude die Plugins direkt aus dem privaten FPRE-Reposit
 
 Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
 
+### Alternative A: Team oder Enterprise, Owner lädt die ZIPs für die Organisation hoch
+
+1. `https://claude.ai/admin-settings/skills` öffnen (Organization settings > Plugins & skills), "Add" und "Upload a plugin" wählen.
+2. `fpre-tools-skills-<version>-claude.zip` hochladen.
+3. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
+4. Im Tab Inventory je Plugin unter "Default access" die Freigabe setzen: "Installed by default" installiert es bei allen Mitgliedern, "Available to install" zeigt es den Mitgliedern unter Discover.
+
+Voraussetzung: Cowork und Skills sind in den Organisationseinstellungen aktiviert.
+
+Alternativ lädt der Owner die ZIPs in seinem eigenen Konto unter Customize > Plugins hoch und gibt sie dort mit "Publish to org" für die Organisation frei.
+
+### Alternative B: Pro oder Max, Einzelnutzer
+
+1. `https://claude.ai/settings/plugins` öffnen (Customize > Plugins) und `fpre-tools-skills-<version>-claude.zip` hochladen.
+2. Optional `fpre-artefakte-skills-<version>-claude.zip` ebenso hochladen.
+3. Die Skills erscheinen unter Customize > Skills und im `/`-Menü des Chats. Sie sind damit auch in Claude Desktop, Mobile, Cowork und Claude Code verfügbar.
+
 ### Neue Versionen
 
-Variante C: Claude übernimmt neue Versionen automatisch, meist innert Minuten nach der Freigabe durch FPRE. Bei jeder neuen Version erscheint ein informativer Hinweis, siehe Troubleshooting.
+Empfehlung: Claude übernimmt neue Versionen automatisch, meist innert Minuten nach der Freigabe durch FPRE. Bei jeder neuen Version erscheint ein informativer Hinweis, siehe Troubleshooting.
 
-Varianten A und B: FPRE informiert per Mail über neue Versionen. Das alte Plugin entfernen und das neue ZIP hochladen, in Variante A danach die Freigabe nach Schritt 4 erneut setzen.
+Alternativen A und B: Das alte Plugin entfernen und das neue ZIP hochladen, in Alternative A danach die Freigabe nach Punkt 4 erneut setzen. Wie Sie von neuen Versionen erfahren, steht im nächsten Abschnitt.
+
+### Über neue Versionen informiert werden
+
+FPRE veröffentlicht jede neue Version unter `https://github.com/fahrlaender-partner/mcp-plugins/releases`. Benachrichtigung einrichten, ein kostenloses GitHub-Konto genügt:
+
+1. `https://github.com/fahrlaender-partner/mcp-plugins` öffnen und mit dem eigenen GitHub-Konto anmelden.
+2. Rechts neben dem Namen **mcp-plugins** auf den Pfeil bei **Watch** klicken und **Custom** wählen.
+3. Im Dialog "Subscribe to events for fahrlaender-partner/mcp-plugins" **Releases** anhaken, **Apply**.
+4. Für die Benachrichtigung per Mail: `https://github.com/settings/notifications` öffnen und unter **Watching** die Option **Email** einschalten.
+
+Ohne GitHub-Konto: den Feed `https://github.com/fahrlaender-partner/mcp-plugins/releases.atom` in einem RSS-Reader abonnieren.
 
 ## Schritt 4: Prüfen
 

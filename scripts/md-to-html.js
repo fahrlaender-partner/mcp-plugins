@@ -1,6 +1,7 @@
 // Wandelt eine Anleitung aus docs/ in das Druck-HTML für scripts/make-pdf.ps1 um.
 // Aufruf: node scripts/md-to-html.js <anleitung.md> <ausgabe.html>
 // Der erste H1 wird zum Deckblatt-Titel, die Zeile "Fahrländer Partner AG, <Monat Jahr>" zum Deckblatt-Datum.
+// Die Version auf dem Deckblatt kommt aus dem Claude-Manifest von fpre-tools, wie in scripts/pack.ps1.
 const fs = require("node:fs");
 const path = require("node:path");
 const { marked } = require("marked");
@@ -14,12 +15,15 @@ if (!inputPath || !outputPath) {
 const scriptDir = __dirname;
 const template = fs.readFileSync(path.join(scriptDir, "pdf-template.html"), "utf8");
 const logoPath = path.resolve(scriptDir, "..", "docs", "assets", "fpre-logo.svg");
+const manifestPath = path.resolve(scriptDir, "..", "plugins", "fpre-tools", ".claude-plugin", "plugin.json");
 const markdown = fs.readFileSync(inputPath, "utf8");
+const { version } = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
 const { title, date, body } = splitCover(markdown);
 const html = template
     .replaceAll("{{title}}", escapeHtml(title))
     .replaceAll("{{date}}", escapeHtml(date))
+    .replaceAll("{{version}}", escapeHtml(version))
     .replaceAll("{{logo}}", "file:///" + logoPath.replaceAll("\\", "/"))
     .replace("{{body}}", marked.parse(body, { gfm: true }));
 

@@ -14,7 +14,6 @@ In Claude muss "Code execution and file creation" aktiviert sein (Einstellungen 
 
 - **fpre-bewertung**: wählt das passende Bewertungsmodul, erhebt fehlende Inputs ohne zu raten, nutzt FPRE-Modellvorschläge für Mikrolage, Ausbaustandard und Zustand, verlangt vor jedem kontingentwirksamen Bewertungsaufruf eine explizite Freigabe und gibt Ergebnisse faktenorientiert aus.
 - **fpre-standortanalyse**: erstellt Makro- und Mikrolage-Analysen mit Ratings und Lagetexten, kennzeichnet FPRE-Originaltexte, prüft die Geokodierung und erzeugt einen Mikrolage-Spider als PNG.
-- **fpre-diskontierungssatz**: führt im Dialog zum Diskontierungssatz mit `disk`, erhebt Nutzungen, Gewichte und Ratings, weist die Quelle jedes Inputs aus und verlangt vor dem Aufruf eine explizite Freigabe.
 
 ## Nutzung
 

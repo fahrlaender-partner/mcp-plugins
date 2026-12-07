@@ -1,7 +1,6 @@
 # Baut die Kundenanleitungen aus docs/ als PDF nach dist/.
-# Markdown -> HTML mit scripts/md-to-html.js (marked, Vorlage scripts/pdf-template.html im IMBAS-Design),
+# Markdown -> HTML mit scripts/md-to-html.js (marked, Vorlage scripts/pdf-template.html nach der FPRE-Berichtsvorlage),
 # HTML -> PDF mit Chrome bzw. Edge im Headless-Modus. Einmalig vorher: npm install.
-# Die Schrift Inter kommt von Google Fonts, der Build braucht deshalb Internet.
 param(
     [string]$Doc
 )

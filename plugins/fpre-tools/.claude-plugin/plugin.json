@@ -1,7 +1,7 @@
 {
   "name": "fpre-tools",
   "displayName": "FPRE Tools Skills",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "FPRE Immobilienbewertung: hedonische Marktwerte, DCF und Lageratings. Skills für geführte Bewertungen und Standortanalysen mit dem FPRE MCP-Server.",
   "author": {
     "name": "Fahrländer Partner AG",
