@@ -112,10 +112,13 @@ Ohne GitHub-Konto: den Feed `https://github.com/fahrlaender-partner/mcp-plugins/
 1. Beispielanfrage: "Bewerte ein Einfamilienhaus an der Bahnhofstrasse 1, 8001 Zürich. Wohnfläche 150 m², Baujahr 2010, guter Zustand, Grundstück 400 m²." Der Skill `fpre-bewertung` sollte die Pflichtinputs erfragen und vor dem Bewertungsaufruf eine Freigabe verlangen.
 2. Artefakte: "Öffne die FPRE-Preisspektren." Claude stellt die Oberfläche als Artefakt bereit. Beim ersten Abruf von Werten fragt Claude nach der Freigabe des Connectors "FPRE Tools", diese bestätigen.
 
+## Änderungen am FPRE MCP-Server
+
+Neue oder geänderte Tools und Toolbeschreibungen des FPRE MCP-Servers stehen in Claude sofort zur Verfügung, auch in bereits laufenden Chats. Es ist kein Schritt nötig.
+
 ## Hinweise
 
 - **Authentifizierung**: Der FPRE MCP-Server verwendet OAuth 2.0 Authorization Code Flow mit PKCE. Es gibt keinen Benutzer-Login, der Server löst Client ID und Secret bei Microsoft Entra ID ein. Refresh-Tokens verwaltet Claude automatisch.
-- **Tools werden dynamisch geladen**: Neue oder geänderte Tools des FPRE MCP-Servers erscheinen ohne Neueinrichtung.
 - **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
 
 ## Troubleshooting

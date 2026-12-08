@@ -163,7 +163,7 @@ Der Agent funktioniert gleich in Microsoft Teams unter **Apps**.
 ### Updates
 
 - **Neue Skill-Version von FPRE**: In Copilot Studio im Tab **Build** beim Skill-Chip auf "…" und **Replace**, neues ZIP hochladen, danach **Publish**. Die Versionsnummer steht im Dateinamen des ZIPs.
-- **Neue oder geänderte FPRE Tools**: Der Agent liest die Toolliste beim Verbinden. Chip "FPRE Tools" öffnen, Toolliste prüfen, bei Bedarf das Tool entfernen und gemäss Schritt 4 neu anlegen.
+- **Neue oder geänderte FPRE Tools**: siehe Abschnitt "Änderungen am FPRE MCP-Server".
 - **Neues Client Secret**: Tool gemäss Schritt 4 neu anlegen, das alte entfernen.
 
 ### Über neue Versionen informiert werden
@@ -203,11 +203,21 @@ Dieser Weg entspricht der FPRE-Anleitung vom Juli 2026. Die Oberfläche des Stan
 10. Veröffentlichen wie in Weg A, Schritt 8: Channel **Teams + Microsoft 365** hinzufügen, **Availability** und **About info** ausfüllen, **Publish**, dann **Use and share**.
 11. In `https://m365.cloud.microsoft/chat` unter **Agents** den Agenten hinzufügen und beim ersten Aufruf die Verbindung bestätigen.
 
+## Änderungen am FPRE MCP-Server
+
+Gilt für Weg A und Weg B. Copilot Studio übernimmt neue oder geänderte Tools und Toolbeschreibungen des FPRE MCP-Servers automatisch, laut Microsoft innert etwa 12 bis 24 Stunden.
+
+Sofort übernehmen:
+
+1. `https://copilotstudio.microsoft.com` öffnen und den FPRE-Agenten wählen.
+2. Im Tab **Build** unter **Tools** den Eintrag **FPRE Tools** bearbeiten und speichern. Copilot Studio baut die Verbindung neu auf und liest die Toolliste erneut ein.
+
+Nicht von FPRE getestet. Quellen: `https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server` und `https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-troubleshooting`
+
 ## Hinweise
 
 - **Authentifizierung**: Der FPRE MCP-Server implementiert OAuth 2.0 Authorization Code Flow mit PKCE. Der Endpunkt `/authorize` leitet ohne Benutzer-Login sofort mit einem Authorization Code zurück, beim Aufruf von `/token` löst der Server Client ID und Secret bei Microsoft Entra ID ein. Refresh-Tokens verwaltet Copilot Studio.
 - **Custom Connector und DLP**: Der von Copilot Studio angelegte Connector ist unter `https://make.powerapps.com` > **Custom connectors** sichtbar und unterliegt den Data-Loss-Prevention-Richtlinien Ihrer Organisation. Blockiert eine DLP-Richtlinie Custom Connectors, schlägt die Verbindung fehl.
-- **Tools werden dynamisch geladen**: Änderungen am FPRE MCP-Server werden beim Verbinden erkannt. Die Toolbeschreibungen stammen vom Server.
 - **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
 
 ## Troubleshooting

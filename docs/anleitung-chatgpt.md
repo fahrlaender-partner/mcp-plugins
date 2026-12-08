@@ -100,10 +100,18 @@ Beispielanfrage: "Bewerte ein Einfamilienhaus an der Bahnhofstrasse 1, 8001 Zür
 
 Der Skill `fpre-bewertung` sollte die Pflichtinputs erfragen und vor dem Bewertungsaufruf eine Freigabe verlangen.
 
+## Änderungen am FPRE MCP-Server
+
+ChatGPT speichert die Tools und Toolbeschreibungen des FPRE MCP-Servers und übernimmt Änderungen nicht von selbst, auch nicht in neuen Chats. Nach einer Änderung lädt der Admin die Toolliste neu:
+
+1. `https://admin.openai.com` öffnen, Workspace wählen, links "Plugins" öffnen. Die Seite hat die Form `https://admin.openai.com/workspace/<workspace-id>/plugins`.
+2. Das Plugin "FPRE Tools" öffnen.
+3. Im Abschnitt "App" auf "Tools" klicken.
+4. Im Dialog "Tools" auf "Refresh" klicken. Die Toolbeschreibungen zeigen danach den neuen Stand. "Save changes" ist nicht nötig, die Änderung gilt sofort für neue Anfragen.
+
 ## Hinweise
 
 - **Authentifizierung**: Der FPRE MCP-Server verwendet OAuth 2.0 Authorization Code Flow mit PKCE. Es gibt keinen Benutzer-Login, der Server löst Client ID und Secret bei Microsoft Entra ID ein. Refresh-Tokens verwaltet ChatGPT automatisch.
-- **Tools werden dynamisch geladen**: Neue oder geänderte Tools des FPRE MCP-Servers erscheinen ohne Neueinrichtung. Der Admin lädt die Toolliste bei Bedarf mit "Refresh" auf der App neu.
 - **Daten**: Adressen und Objektangaben aus dem Chat gehen an `mcp.fpre.ch`. FPRE speichert pro Aufruf Postleitzahl, Ort, Modell-Inputs und -Resultate für Kontingentabrechnung und Statistik, nicht aber Strasse und Hausnummer. Details: `https://fpre.ch/datenschutzerklaerung/`
 
 ## Troubleshooting
